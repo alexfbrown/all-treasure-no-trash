@@ -1,7 +1,7 @@
 import type { InventoryUnit } from "../types/inventory-unit";
 
 // Fictional demo inventory: every record represents one physical item.
-export const inventoryUnits: InventoryUnit[] = [
+export const inventory: InventoryUnit[] = [
     {
         id: "unit-game-new",
         productId: "123",

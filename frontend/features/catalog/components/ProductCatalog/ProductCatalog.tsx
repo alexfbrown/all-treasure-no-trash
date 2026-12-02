@@ -1,14 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import type { Product } from "../../types/product";
 import ProductCard from "../ProductCard/ProductCard";
+import { getConditionPrices } from "../../utils/condition-prices";
+
+import type { Product } from "../../types/product";
+import type { InventoryUnit } from "../../types/inventory-unit";
 
 type ProductCatalogProps = {
     products: Product[];
+    inventory: InventoryUnit[];
 };
 
-export default function ProductCatalog({ products }: ProductCatalogProps) {
+export default function ProductCatalog({
+    products,
+    inventory,
+}: ProductCatalogProps) {
     const [query, setQuery] = useState("");
 
     // Results are derived from props and state, rather than stored separately.
@@ -41,7 +48,14 @@ export default function ProductCatalog({ products }: ProductCatalogProps) {
 
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {filteredProducts.map((product) => (
-                    <ProductCard key={product.id} product={product} />
+                    <ProductCard
+                        key={product.id}
+                        product={product}
+                        conditionPrices={getConditionPrices(
+                            product.id,
+                            inventory,
+                        )}
+                    />
                 ))}
             </div>
         </>
