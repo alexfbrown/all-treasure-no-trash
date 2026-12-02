@@ -91,6 +91,10 @@ npm run generate -- ProductCard
 
 See [component generation instructions](frontend/GENERATING.md). Create Next.js
 route pages manually using the `app/<route>/page.tsx` convention.
+Catalog components, types, and fixtures live in `frontend/features/catalog/`.
+The `frontend/app/` directory owns routes and layouts. Feature-specific
+calculations belong beside their feature, such as
+`frontend/features/catalog/condition-prices.ts` (the next learning exercise).
 
 To install and use the repository's Prettier tooling, run from the repository root:
 

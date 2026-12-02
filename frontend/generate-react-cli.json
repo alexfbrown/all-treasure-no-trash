@@ -11,6 +11,13 @@
             "withStory": false,
             "withStyle": false,
             "withTest": false
+        },
+        "catalog": {
+            "path": "features/catalog/components",
+            "withLazy": false,
+            "withStory": false,
+            "withStyle": false,
+            "withTest": false
         }
     }
 }

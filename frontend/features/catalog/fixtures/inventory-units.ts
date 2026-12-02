@@ -1,4 +1,4 @@
-import type { InventoryUnit } from "@/types/inventory-unit";
+import type { InventoryUnit } from "../types/inventory-unit";
 
 // Fictional demo inventory: every record represents one physical item.
 export const inventoryUnits: InventoryUnit[] = [

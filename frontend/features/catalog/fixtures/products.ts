@@ -1,55 +1,49 @@
-import type { Product } from "@/types/product";
+import type { Product } from "../types/product";
 
 // DEMO ONLY: fictional or unverified facts. See FIXTURES.md.
-export const gta6: Product = {
-    id: "123",
-    slug: "grand-theft-auto-6-demo",
-    name: "Grand Theft Auto 6 (demo listing)",
-    brand: "Rockstar Games",
-    description: "Placeholder physical game listing for catalog exercises.",
-    category: "game",
-    productType: "game",
-    images: [],
-    specifications: {
-        platform: "PS5",
-        edition: "Standard Edition",
-        genre: "Action-adventure",
-    },
-};
-
-export const ninjaAirfryer: Product = {
-    id: "246",
-    slug: "ninja-airfryer-demo",
-    name: "Ninja Airfryer 2000 (demo listing)",
-    brand: "Ninja",
-    description: "Placeholder appliance with fictional model details.",
-    category: "electronic",
-    productType: "appliance",
-    images: [],
-    specifications: { capacityLiters: 5.5 },
-};
-
-export const portableCharger: Product = {
-    id: "369",
-    slug: "portable-charger-demo",
-    name: "Anker Portable Charger 3250 (demo listing)",
-    brand: "Anker",
-    description:
-        "Placeholder portable power bank; specifications not yet verified.",
-    category: "gadget",
-    productType: "power_bank",
-    images: [],
-    specifications: {
-        capacityMah: 10000,
-        maxOutputWatts: 20,
-        ports: ["USB-A", "USB-C"],
-    },
-};
-
 export const products: Product[] = [
-    gta6,
-    ninjaAirfryer,
-    portableCharger,
+    {
+        id: "123",
+        slug: "grand-theft-auto-6-demo",
+        name: "Grand Theft Auto 6 (demo listing)",
+        brand: "Rockstar Games",
+        description: "Placeholder physical game listing for catalog exercises.",
+        category: "game",
+        productType: "game",
+        images: [],
+        specifications: {
+            platform: "PS5",
+            edition: "Standard Edition",
+            genre: "Action-adventure",
+        },
+    },
+    {
+        id: "246",
+        slug: "ninja-airfryer-demo",
+        name: "Ninja Airfryer 2000 (demo listing)",
+        brand: "Ninja",
+        description: "Placeholder appliance with fictional model details.",
+        category: "electronic",
+        productType: "appliance",
+        images: [],
+        specifications: { capacityLiters: 5.5 },
+    },
+    {
+        id: "369",
+        slug: "anker-power-bank-demo",
+        name: "Anker Power Bank 3250 (demo listing)",
+        brand: "Anker",
+        description:
+            "Placeholder portable power bank; specifications not yet verified.",
+        category: "gadget",
+        productType: "power_bank",
+        images: [],
+        specifications: {
+            capacityMah: 10000,
+            maxOutputWatts: 20,
+            ports: ["USB-A", "USB-C"],
+        },
+    },
     {
         id: "storage-wd-elements-2tb",
         slug: "wd-elements-2tb",

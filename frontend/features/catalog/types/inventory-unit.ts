@@ -1,4 +1,4 @@
-import type { Product } from "@/types/product";
+import type { Product } from "./product";
 
 export type ConditionGrade = "new" | "like_new" | "good" | "fair";
 export type InventoryStatus = "available" | "reserved" | "sold";

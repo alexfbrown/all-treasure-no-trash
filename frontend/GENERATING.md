@@ -3,15 +3,25 @@
 Run commands from `frontend` in a second terminal while the dev server runs.
 
 ```powershell
-# Preview a reusable component without creating files.
-npm run generate -- ProductCard --dry-run
+# Preview a catalog component without creating files.
+npm run generate -- ProductFilters --type=catalog --dry-run
 
-# Create components/ProductCard/ProductCard.tsx.
-npm run generate -- ProductCard
+# Create features/catalog/components/ProductFilters/ProductFilters.tsx.
+npm run generate -- ProductFilters --type=catalog
 
+# Create a generic UI component in components/Button/Button.tsx.
+npm run generate -- Button
 ```
 
-The `--` forwards arguments from npm to the generator.
+The `--` forwards arguments from npm to the generator. Use `--type=catalog`
+with the equals sign to select the catalog configuration. Feature-specific
+components belong in their feature; the default `components/` destination is
+for generic UI. Add other generator types only when those features exist.
+
+Catalog components, types, fixtures, and calculations live in `features/catalog/`.
+Use relative imports within that feature and `@/features/catalog/...` from route
+files. Next.js route files remain in `app/`. Do not generate route pages with
+the component generator.
 
 Configuration lives in `generate-react-cli.json`. Components use the generator's
 built-in TypeScript template. Save generated files in VSCode to apply our

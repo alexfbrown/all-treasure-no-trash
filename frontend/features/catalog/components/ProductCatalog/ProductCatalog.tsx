@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import type { Product } from "@/types/product";
-import ProductCard from "@/components/ProductCard/ProductCard";
+import type { Product } from "../../types/product";
+import ProductCard from "../ProductCard/ProductCard";
 
 type ProductCatalogProps = {
     products: Product[];

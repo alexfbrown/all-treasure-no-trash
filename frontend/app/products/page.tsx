@@ -1,5 +1,5 @@
-import ProductCatalog from "@/components/ProductCatalog/ProductCatalog";
-import { products } from "@/data/products";
+import ProductCatalog from "@/features/catalog/components/ProductCatalog/ProductCatalog";
+import { products } from "@/features/catalog/fixtures/products";
 
 export default function ProductsPage() {
     return (

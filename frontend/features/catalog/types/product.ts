@@ -73,7 +73,10 @@ export type Product = ProductBase &
         | { productType: "storage"; specifications?: StorageSpecifications }
         | { productType: "audio"; specifications?: AudioSpecifications }
         | { productType: "game"; specifications?: GameSpecifications }
-        | { productType: "power_bank"; specifications?: PowerBankSpecifications }
+        | {
+              productType: "power_bank";
+              specifications?: PowerBankSpecifications;
+          }
         | { productType: "usb_hub"; specifications?: UsbHubSpecifications }
         | { productType: "appliance"; specifications?: ApplianceSpecifications }
     );
