@@ -4,9 +4,13 @@ A learning project for a single-store storefront selling new and preowned games,
 electronics, and tech gadgets. Built step by step to practice modern React,
 TypeScript, and Python.
 
-The Next.js frontend currently has a homepage and a products placeholder page.
-The Python work currently consists of a validation exercise; the Django API and
-PostgreSQL database are planned and are not required to run the frontend.
+The Next.js frontend currently has shared navigation, a homepage, and a responsive
+sample catalog with product cards and name search. The Python work currently
+consists of a validation exercise; the API and database are not required to run
+the frontend yet.
+
+See the [development and learning roadmap](docs/ROADMAP.md) for the January 1,
+2027 demo scope, the planned "Help me choose" feature, and the full commerce plan.
 
 ## Prerequisites
 
