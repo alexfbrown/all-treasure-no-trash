@@ -1,26 +1,235 @@
 import type { Product } from "@/types/product";
 
+// DEMO ONLY: fictional or unverified facts. See FIXTURES.md.
 export const gta6: Product = {
     id: "123",
-    name: "Grand Theft Auto 6",
-    description: "Best selling form of entertainment of all time",
+    slug: "grand-theft-auto-6-demo",
+    name: "Grand Theft Auto 6 (demo listing)",
+    brand: "Rockstar Games",
+    description: "Placeholder physical game listing for catalog exercises.",
     category: "game",
+    productType: "game",
+    images: [],
+    specifications: {
+        platform: "PS5",
+        edition: "Standard Edition",
+        genre: "Action-adventure",
+    },
 };
 
 export const ninjaAirfryer: Product = {
     id: "246",
-    name: "Ninja Airfryer 2000",
-    description:
-        "The most elite form of cooking, while not knowing how to cook.",
+    slug: "ninja-airfryer-demo",
+    name: "Ninja Airfryer 2000 (demo listing)",
+    brand: "Ninja",
+    description: "Placeholder appliance with fictional model details.",
     category: "electronic",
+    productType: "appliance",
+    images: [],
+    specifications: { capacityLiters: 5.5 },
 };
 
 export const portableCharger: Product = {
     id: "369",
-    name: "Anker Portable Charger 3250",
+    slug: "portable-charger-demo",
+    name: "Anker Portable Charger 3250 (demo listing)",
+    brand: "Anker",
     description:
-        "Power on the go. For when you forget to charge your phone before you leave home.",
+        "Placeholder portable power bank; specifications not yet verified.",
     category: "gadget",
+    productType: "power_bank",
+    images: [],
+    specifications: {
+        capacityMah: 10000,
+        maxOutputWatts: 20,
+        ports: ["USB-A", "USB-C"],
+    },
 };
 
-export const products: Product[] = [gta6, ninjaAirfryer, portableCharger];
+export const products: Product[] = [
+    gta6,
+    ninjaAirfryer,
+    portableCharger,
+    {
+        id: "storage-wd-elements-2tb",
+        slug: "wd-elements-2tb",
+        name: "WD Elements 2TB Portable Drive",
+        brand: "Western Digital",
+        description:
+            "Sample external hard drive listing for portable storage comparisons.",
+        category: "electronic",
+        productType: "storage",
+        images: [],
+        specifications: {
+            capacityGb: 2000,
+            driveType: "hdd",
+            placement: "external",
+            interface: "USB 3.0",
+        },
+    },
+    {
+        id: "storage-sandisk-plus-1tb",
+        slug: "sandisk-ssd-plus-1tb",
+        name: "SanDisk SSD PLUS 1TB",
+        brand: "SanDisk",
+        description:
+            "Sample internal SATA SSD listing for upgrade comparisons.",
+        category: "electronic",
+        productType: "storage",
+        images: [],
+        specifications: {
+            capacityGb: 1000,
+            driveType: "ssd",
+            placement: "internal",
+            interface: "SATA III",
+        },
+    },
+    {
+        id: "storage-silicon-power-a55-256gb",
+        slug: "silicon-power-a55-256gb",
+        name: "Silicon Power A55 256GB SSD",
+        brand: "Silicon Power",
+        description: "Sample lower-capacity internal SSD listing.",
+        category: "electronic",
+        productType: "storage",
+        images: [],
+        specifications: {
+            capacityGb: 256,
+            driveType: "ssd",
+            placement: "internal",
+            interface: "SATA III",
+        },
+    },
+    {
+        id: "storage-wd-gaming-4tb",
+        slug: "wd-gaming-drive-4tb",
+        name: "WD 4TB Gaming Drive",
+        brand: "Western Digital",
+        description:
+            "Sample external gaming-storage listing; device support needs verification.",
+        category: "electronic",
+        productType: "storage",
+        images: [],
+        specifications: {
+            capacityGb: 4000,
+            driveType: "hdd",
+            placement: "external",
+        },
+    },
+    {
+        id: "monitor-acer-sb220q",
+        slug: "acer-sb220q",
+        name: "Acer SB220Q 21.5-inch Monitor",
+        brand: "Acer",
+        description:
+            "Sample compact monitor listing for desk-space comparisons.",
+        category: "electronic",
+        productType: "monitor",
+        images: [],
+        specifications: {
+            screenSizeInches: 21.5,
+            resolution: { width: 1920, height: 1080 },
+            refreshRateHz: 75,
+            panelType: "IPS",
+            connections: ["HDMI"],
+        },
+    },
+    {
+        id: "monitor-samsung-chg90",
+        slug: "samsung-chg90",
+        name: "Samsung CHG90 49-inch Monitor",
+        brand: "Samsung",
+        description:
+            "Sample ultrawide monitor listing for large-workspace comparisons.",
+        category: "electronic",
+        productType: "monitor",
+        images: [],
+        specifications: { screenSizeInches: 49, refreshRateHz: 144 },
+    },
+    {
+        id: "audio-motion-buds",
+        slug: "demo-motion-buds",
+        name: "Demo Motion Buds",
+        brand: "Demo Audio",
+        description:
+            "Fictional wireless earbuds with a microphone and a water-resistance rating.",
+        category: "electronic",
+        productType: "audio",
+        images: [],
+        specifications: {
+            formFactor: "earbuds",
+            connections: ["Bluetooth"],
+            hasMicrophone: true,
+            batteryLifeHours: 8,
+            waterResistanceRating: "IPX5",
+            supportsMultipoint: false,
+            hasActiveNoiseCancellation: false,
+        },
+    },
+    {
+        id: "audio-work-buds",
+        slug: "demo-work-buds",
+        name: "Demo Work Buds",
+        brand: "Demo Audio",
+        description:
+            "Fictional earbuds supporting two-device connections and noise cancellation.",
+        category: "electronic",
+        productType: "audio",
+        images: [],
+        specifications: {
+            formFactor: "earbuds",
+            connections: ["Bluetooth"],
+            hasMicrophone: true,
+            batteryLifeHours: 6,
+            waterResistanceRating: "IPX4",
+            supportsMultipoint: true,
+            hasActiveNoiseCancellation: true,
+        },
+    },
+    {
+        id: "audio-desk-headset",
+        slug: "demo-desk-headset",
+        name: "Demo Desk Headset",
+        brand: "Demo Audio",
+        description: "Fictional wired headset for desk use.",
+        category: "electronic",
+        productType: "audio",
+        images: [],
+        specifications: {
+            formFactor: "over_ear",
+            connections: ["USB-A"],
+            hasMicrophone: true,
+        },
+    },
+    {
+        id: "audio-listen-headphones",
+        slug: "demo-listen-headphones",
+        name: "Demo Listen Headphones",
+        brand: "Demo Audio",
+        description:
+            "Fictional wired headphones without a microphone, for comparison exercises.",
+        category: "electronic",
+        productType: "audio",
+        images: [],
+        specifications: {
+            formFactor: "over_ear",
+            connections: ["3.5mm"],
+            hasMicrophone: false,
+        },
+    },
+    {
+        id: "gadget-usb-hub",
+        slug: "demo-usb-c-hub",
+        name: "Demo USB-C Hub",
+        brand: "Demo Connect",
+        description: "Fictional USB-C hub with USB-A and HDMI ports.",
+        category: "gadget",
+        productType: "usb_hub",
+        images: [],
+        specifications: {
+            hostConnection: "USB-C",
+            ports: ["USB-A", "HDMI"],
+            supportsDisplayOutput: true,
+        },
+    },
+];
