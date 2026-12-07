@@ -1,17 +1,11 @@
 import type { Product } from "../../types/product";
 import type { ConditionPrice } from "../../utils/condition-prices";
+import { conditionLabels } from "../../utils/condition-labels";
 import { formatUsdFromCents } from "@/utils";
 
 type ProductCardProps = {
     product: Product;
     conditionPrices: ConditionPrice[];
-};
-
-const conditionLabels: Record<ConditionPrice["condition"], string> = {
-    new: "New",
-    like_new: "Used · Like New",
-    good: "Used · Good",
-    fair: "Used · Fair",
 };
 
 export default function ProductCard({
@@ -29,10 +23,8 @@ export default function ProductCard({
             ) : (
                 conditionPrices.map((conditionPrice) => (
                     <p key={conditionPrice.condition}>
-                        {`
-                            ${conditionLabels[conditionPrice.condition]}{" "}
-                            ${formatUsdFromCents(conditionPrice.priceCents)}
-                        `}
+                        {conditionLabels[conditionPrice.condition]}{" "}
+                        {formatUsdFromCents(conditionPrice.priceCents)}
                     </p>
                 ))
             )}

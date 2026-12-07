@@ -1,12 +1,11 @@
 import type { ConditionGrade, InventoryUnit } from "../types/inventory-unit";
+import { conditionGrades } from "../types/inventory-unit";
 
 export type ConditionPrice = {
     condition: ConditionGrade;
     priceCents: number;
     currency: InventoryUnit["currency"];
 };
-
-const conditionOrder: ConditionGrade[] = ["new", "like_new", "good", "fair"];
 
 export function getConditionPrices(
     productId: string,
@@ -18,7 +17,7 @@ export function getConditionPrices(
 
     const result: ConditionPrice[] = [];
 
-    for (const condition of conditionOrder) {
+    for (const condition of conditionGrades) {
         const unitsForCondition = availableUnits.filter(
             (x) => x.condition === condition,
         );

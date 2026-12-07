@@ -1,6 +1,8 @@
 import type { Product } from "./product";
 
-export type ConditionGrade = "new" | "like_new" | "good" | "fair";
+export const usedGrades = ["like_new", "good", "fair"] as const;
+export const conditionGrades = ["new", ...usedGrades] as const;
+export type ConditionGrade = (typeof conditionGrades)[number];
 export type InventoryStatus = "available" | "reserved" | "sold";
 
 // One record represents one physical item. Prices use integer cents.
