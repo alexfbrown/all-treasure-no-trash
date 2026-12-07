@@ -1,8 +1,7 @@
 "use client";
 
 import ProductCard from "../ProductCard/ProductCard";
-import { conditionLabels } from "../../utils/condition-labels";
-import { usedGrades } from "../../types/inventory-unit";
+import { getConditionPrices } from "../../utils/condition-prices";
 import { useCatalogFilters } from "../../hooks/useCatalogFilters";
 import type {
     CategoryFilter,
@@ -26,56 +25,10 @@ const categoryOptions: { value: CategoryFilter; label: string }[] = [
 ];
 
 const conditionOptions: { value: ConditionFilter; label: string }[] = [
-    { value: "all", label: "All conditions" },
-    { value: "new", label: conditionLabels.new },
-    { value: "used", label: "Any used" },
-    ...usedGrades.map((grade) => ({
-        value: grade,
-        label: conditionLabels[grade],
-    })),
+    { value: "all", label: "All" },
+    { value: "new", label: "New" },
+    { value: "used", label: "Used" },
 ];
-
-type FilterGroupProps<Value extends string> = {
-    label: string;
-    options: { value: Value; label: string }[];
-    selected: Value;
-    onSelect: (value: Value) => void;
-};
-
-function FilterGroup<Value extends string>({
-    label,
-    options,
-    selected,
-    onSelect,
-}: FilterGroupProps<Value>) {
-    return (
-        <div
-            role="group"
-            aria-label={`Filter by ${label.toLowerCase()}`}
-            className="mt-4 flex flex-wrap gap-2"
-        >
-            {label}:
-            {options.map((option) => {
-                const isSelected = selected === option.value;
-                return (
-                    <button
-                        key={option.value}
-                        type="button"
-                        aria-pressed={isSelected}
-                        onClick={() => onSelect(option.value)}
-                        className={`rounded-lg border px-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
-                            isSelected
-                                ? "bg-blue-700 text-white"
-                                : "bg-transparent"
-                        }`}
-                    >
-                        {option.label}
-                    </button>
-                );
-            })}
-        </div>
-    );
-}
 
 export default function ProductCatalog({
     products,
@@ -116,18 +69,51 @@ export default function ProductCatalog({
                 />
             </div>
 
-            <FilterGroup
-                label="Category"
-                options={categoryOptions}
-                selected={category}
-                onSelect={setCategory}
-            />
-            <FilterGroup
-                label="Condition"
-                options={conditionOptions}
-                selected={condition}
-                onSelect={setCondition}
-            />
+            <div
+                role="group"
+                aria-label="Filter by category"
+                className="mt-4 flex flex-wrap gap-2"
+            >
+                Category:
+                {categoryOptions.map((option) => (
+                    <button
+                        key={option.value}
+                        type="button"
+                        aria-pressed={category === option.value}
+                        onClick={() => setCategory(option.value)}
+                        className={`rounded-lg border px-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
+                            category === option.value
+                                ? "bg-blue-700 text-white"
+                                : "bg-transparent"
+                        }`}
+                    >
+                        {option.label}
+                    </button>
+                ))}
+            </div>
+
+            <div
+                role="group"
+                aria-label="Filter by condition"
+                className="mt-4 flex flex-wrap gap-2"
+            >
+                Condition:
+                {conditionOptions.map((option) => (
+                    <button
+                        key={option.value}
+                        type="button"
+                        aria-pressed={condition === option.value}
+                        onClick={() => setCondition(option.value)}
+                        className={`rounded-lg border px-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
+                            condition === option.value
+                                ? "bg-blue-700 text-white"
+                                : "bg-transparent"
+                        }`}
+                    >
+                        {option.label}
+                    </button>
+                ))}
+            </div>
 
             <button
                 type="button"
