@@ -9,8 +9,9 @@ import type {
 } from "../../hooks/useCatalogFilters";
 
 import type { Product } from "../../types/product";
-import type { InventoryUnit } from "../../types/inventory-unit";
+import { usedGrades, type InventoryUnit } from "../../types/inventory-unit";
 import { useRef } from "react";
+import { conditionLabels } from "../../utils/condition-labels";
 
 type ProductCatalogProps = {
     products: Product[];
@@ -26,8 +27,12 @@ const categoryOptions: { value: CategoryFilter; label: string }[] = [
 
 const conditionOptions: { value: ConditionFilter; label: string }[] = [
     { value: "all", label: "All" },
-    { value: "new", label: "New" },
-    { value: "used", label: "Used" },
+    { value: "new", label: conditionLabels.new },
+    { value: "used", label: "Any used" },
+    ...usedGrades.map((grade) => ({
+        value: grade,
+        label: conditionLabels[grade],
+    })),
 ];
 
 export default function ProductCatalog({
