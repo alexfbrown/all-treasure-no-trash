@@ -1,7 +1,6 @@
 "use client";
 
 import ProductCard from "../ProductCard/ProductCard";
-import { getConditionPrices } from "../../utils/condition-prices";
 import { useCatalogFilters } from "../../hooks/useCatalogFilters";
 import type {
     CategoryFilter,
