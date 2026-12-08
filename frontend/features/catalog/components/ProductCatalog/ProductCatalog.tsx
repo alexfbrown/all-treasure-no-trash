@@ -130,13 +130,15 @@ export default function ProductCatalog({
             </p>
 
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {filteredRows.map(({ product, conditionPrices }) => (
-                    <ProductCard
-                        key={product.id}
-                        product={product}
-                        conditionPrices={conditionPrices}
-                    />
-                ))}
+                {filteredRows.map(({ product, conditionPrices }) => {
+                    return (
+                        <ProductCard
+                            key={product.id}
+                            product={product}
+                            conditionPrices={conditionPrices}
+                        />
+                    );
+                })}
             </div>
         </>
     );

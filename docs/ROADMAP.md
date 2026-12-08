@@ -1,6 +1,6 @@
 # All Treasure, No Trash: development and learning roadmap
 
-Last reconciled with the project discussion: December 2, 2026.
+Progress checkpoint updated December 7, 2026.
 
 ## Purpose and teaching agreement
 
@@ -44,13 +44,16 @@ when introducing the commerce backend. Do not duplicate business-rule ownership.
 - Development setup, Python virtual environment, GitHub repository, setup README.
 - Basic Python validation with functions, exceptions, and try/except/else.
 - Shared Next.js layout/navigation and metadata.
-- Homepage, products route, typed sample products, reusable product cards.
-- Responsive catalog grid and client-side product-name search using local state.
+- Responsive catalog with 14 products and 20 inventory units. A custom hook uses
+  `useReducer` for search, category, and condition. Reset returns focus to search.
+- Clickable cards link to `/products/[slug]`. Detail pages show available units
+  with prices, condition notes, and accessories, plus a sold-out state.
 - Prettier, Black editor integration, ESLint, and component generation tooling.
 
-Not yet complete: category filtering, detailed inventory modeling, product detail
-routes, Redux cart, API/database, recommendation service, AI integration,
-behavioral test suite, accounts, checkout, CI, and deployment.
+The December 7 review estimated 35–40% of the React/Next.js curriculum covered
+and roughly one-quarter of the January demo scope complete. Sorting, the Redux
+cart, recommendation service, evaluation, repeatable tests, CI, and deployment
+are still ahead.
 
 ## January 1, 2027 portfolio demo
 
@@ -167,7 +170,13 @@ Re-estimate after larger features. It is not promised for January 1.
 
 ## Next session
 
-Review and expand the catalog model together, especially product versus inventory
-unit facts and recommendation attributes. Then proceed with frontend filtering and
-detail pages while establishing the single-source catalog contract. Continue the
-learner-first approach; do not generate the remaining application in advance.
+1. Restore the Like New, Good, and Fair controls using the shared condition
+   labels. The hook supports those selections, but the current UI exposes only
+   All, New, and Used. Remove the unused pricing import and save the catalog
+   checkpoint before starting the cart.
+2. Begin the Redux Toolkit and React Redux lesson. Add the $44.99 used WD
+   Elements drive from its detail page using `unit.id`, navigate to `/cart`,
+   and verify that the same physical unit and price appear. Let the learner
+   write the first attempt and connect the action, reducer, and selector to NgRx.
+3. Aim for the December 15 checkpoint: a shopper submits the React form and
+   receives catalog recommendations from the deterministic FastAPI endpoint.
