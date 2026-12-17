@@ -1,12 +1,10 @@
-import { configureStore } from "@reduxjs/toolkit";
+import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import cartReducer from "@/features/cart/cartSlice";
 
+const rootReducer = combineReducers({ cart: cartReducer });
+
 export function makeStore() {
-    return configureStore({
-        reducer: {
-            cart: cartReducer,
-        },
-    });
+    return configureStore({ reducer: rootReducer });
 }
 
 export type AppStore = ReturnType<typeof makeStore>;
