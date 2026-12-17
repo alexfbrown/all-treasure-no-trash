@@ -1,3 +1,5 @@
+import CartCount from "@/features/cart/CartCount";
+import StoreProvider from "@/store/StoreProvider";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -25,14 +27,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
         >
             <body className="min-h-full flex flex-col">
-                <header>
-                    <nav className="flex gap-6 px-6 py-4">
-                        <Link href="/">Home</Link>
-                        <Link href="/products">Browse products</Link>
-                    </nav>
-                </header>
+                <StoreProvider>
+                    <header>
+                        <nav className="flex gap-6 px-6 py-4">
+                            <Link href="/">Home</Link>
+                            <Link href="/products">Browse products</Link>
+                            <CartCount />
+                        </nav>
+                    </header>
 
-                {children}
+                    {children}
+                </StoreProvider>
             </body>
         </html>
     );
