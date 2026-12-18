@@ -19,8 +19,11 @@ const cartSlice = createSlice({
                 state.unitIds.push(action.payload);
             }
         },
+        unitRemoved(state, action: PayloadAction<InventoryUnit["id"]>) {
+            state.unitIds = state.unitIds.filter((id) => id !== action.payload);
+        },
     },
 });
 
-export const { cartRestored, unitAdded } = cartSlice.actions;
+export const { cartRestored, unitAdded, unitRemoved } = cartSlice.actions;
 export default cartSlice.reducer;
