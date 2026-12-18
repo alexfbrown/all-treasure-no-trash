@@ -1,3 +1,4 @@
+import AddToCartButton from "@/features/cart/AddToCartButton";
 import { products } from "@/features/catalog/fixtures/products";
 import { notFound } from "next/navigation";
 import { inventory } from "@/features/catalog/fixtures/inventory-units";
@@ -45,6 +46,7 @@ export default async function ProductDetailPage({
                                 {`${conditionLabels[unit.condition]}: ${formatUsdFromCents(unit.priceCents)}`}
                                 <p>{unit.conditionNotes}</p>
                                 {accessoriesLine}
+                                <AddToCartButton unitId={unit.id} />
                             </li>
                         );
                     })}
